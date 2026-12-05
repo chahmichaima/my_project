@@ -1,0 +1,11 @@
+const array = [[1], [2], [3], [[[4]]], [[[5]]]];
+const flattenedArray = array.flat(2);
+console.log(flattenedArray); 
+const greeting = [["Hello", "young", "grasshopper!"], ["you", "are"], ["learning", "fast!"]];
+const greetingArray = greeting.map((words) => words.join(" "));
+console.log(greetingArray); 
+const greetingString = greetingArray.join(" ");
+console.log(greetingString); 
+const trapped = [[[[[[[[[[[[[[[[[[[[[[[[[[3]]]]]]]]]]]]]]]]]]]]]]]]]];
+const untrapped = trapped.flat(Infinity);
+console.log(untrapped); 

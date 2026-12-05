@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHAYLUX-Chma — Catalog & Showcase Vault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-group">
+      <span class="brand-logo" aria-hidden="true">✦</span>
+      <div>
+        <h1>SHAYLUX-Chma</h1>
+        <p class="subtitle">Handcrafted Beaded Bags & Decorative Mirrors Vault</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Search by title or description..."
+        aria-label="Search catalog"
+      />
+      <button type="button" id="theme-toggle" class="btn btn-outline">Light Mode</button>
+    </div>
+  </header>
+  <section class="controls" aria-label="Filters and sorting">
+    <div id="category-filters" class="filter-buttons" role="group" aria-label="Category filter">
+      <button type="button" class="filter-btn active" data-category="All">All</button>
+      <button type="button" class="filter-btn" data-category="Beaded Bags">Beaded Bags</button>
+      <button type="button" class="filter-btn" data-category="Decorative Mirrors">Decorative Mirrors</button>
+      <button type="button" class="filter-btn" data-category="Signature Sets">Signature Sets</button>
+      <button type="button" class="filter-btn" data-category="Favorites">Favorites ♥</button>
+    </div>
+    <div class="sort-group">
+      <label for="sort-select">Sort by:</label>
+      <select id="sort-select">
+        <option value="default">Featured</option>
+        <option value="title-asc">Name (A–Z)</option>
+        <option value="title-desc">Name (Z–A)</option>
+        <option value="price-high">Price (High to Low)</option>
+        <option value="price-low">Price (Low to High)</option>
+      </select>
+    </div>
+  </section>
+  <main>
+    <div id="cards-grid" class="cards-grid"></div>
+    <div id="empty-state" class="empty-state hidden">
+      <p>No items found matching your criteria.</p>
+      <button type="button" id="reset-filters-btn" class="btn btn-gold">Reset Filters</button>
+    </div>
+    <section class="add-item-section" aria-labelledby="add-item-heading">
+      <h2 id="add-item-heading">Add New Piece to Vault</h2>
+      <form id="add-item-form" class="add-item-form">
+        <input type="text" id="item-title" placeholder="Piece title (e.g., Golden Pearl Clutch)" required />
+        <select id="item-category" required>
+          <option value="Beaded Bags">Beaded Bags</option>
+          <option value="Decorative Mirrors">Decorative Mirrors</option>
+          <option value="Signature Sets">Signature Sets</option>
+        </select>
+        <input type="number" id="item-price" placeholder="Price (MAD)" min="1" required />
+        <input type="url" id="item-image" placeholder="Image URL (optional)" />
+        <input type="text" id="item-short" placeholder="Short description (1–2 sentences)" required />
+        <textarea id="item-details" rows="2" placeholder="Full craftsmanship details..." required></textarea>
+        <button type="submit" class="btn btn-gold">Add to Catalog</button>
+      </form>
+    </section>
+  </main>
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">✕</button>
+      <img id="modal-image" src="" alt="" />
+      <div class="modal-body">
+        <span id="modal-category" class="badge"></span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-metric" class="metric"></p>
+        <p id="modal-details"></p>
+      </div>
+    </div>
+  </div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
